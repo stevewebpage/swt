@@ -779,6 +779,12 @@ to   { transform: rotate(360deg); }
   color: #ffe066 !important;
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1523257302827291');
+fbq('track','PageView');
+</script>
 </head>
 <body>
 <script>
@@ -1847,7 +1853,7 @@ function playSong(i) {
   btn.textContent = '⏸ Pause';
   currentIndex = i;
   // GA event: song play
-  gtag('event', 'song_play', { song_title: songs[i].title, song_genre: songs[i].genre, page: 'Page 1' });
+  window.fbq && fbq('trackCustom', 'SongPlay'); gtag('event', 'song_play', { song_title: songs[i].title, song_genre: songs[i].genre, page: 'Page 1' });
   audio.onended = () => { btn.textContent = '▶ Listen'; currentIndex = null; };
 }
 
@@ -1857,7 +1863,7 @@ function playSong(i) {
 // Venmo payment modal
 const venmoModal   = document.getElementById('venmoModal');
 const venmoClose   = document.getElementById('venmoClose');
-function openVenmo(mp3path) { venmoModal.classList.add('open'); document.body.style.overflow = 'hidden'; gtag('event', 'buy_click', { mp3: mp3path, page: 'Page 1' }); }
+function openVenmo(mp3path) { venmoModal.classList.add('open'); document.body.style.overflow = 'hidden'; window.fbq && fbq('trackCustom', 'BuyClick'); gtag('event', 'buy_click', { mp3: mp3path, page: 'Page 1' }); }
 function closeVenmo() { venmoModal.classList.remove('open'); document.body.style.overflow = ''; }
 venmoClose.addEventListener('click', closeVenmo);
 venmoModal.addEventListener('click', e => { if(e.target === venmoModal) closeVenmo(); });
@@ -1896,7 +1902,7 @@ document.addEventListener('click', function(e) {
   const btn = e.target.closest('.btn-download');
   if (!btn) return;
   const mp3 = btn.getAttribute('data-mp3');
-  gtag('event', 'download_click', {
+  window.fbq && fbq('trackCustom', 'DownloadClick'); gtag('event', 'download_click', {
     event_category: 'Music',
     event_label: mp3,
     song_file: mp3,
